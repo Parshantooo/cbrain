@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Analyst } from '@/lib/harness/types';
 import { companyName } from '@/lib/tickers';
 import SignOutButton from './SignOutButton';
+import HealthDots from './HealthDots';
 
 export default function Header({ analyst, ticker }: { analyst: Analyst; ticker?: string }) {
   return (
@@ -10,6 +11,7 @@ export default function Header({ analyst, ticker }: { analyst: Analyst; ticker?:
       <span className="text-slate-600">{analyst.firm.name} · {analyst.displayName}</span>
       {ticker && <span className="font-medium">{ticker} — {companyName(ticker)}</span>}
       <span className="ml-auto" />
+      <HealthDots />
       <SignOutButton />
     </header>
   );
