@@ -4,7 +4,7 @@ Read docs/superpowers/plans/2026-12-15-cbrain.md and docs/PRD.md before each tas
 
 ## Stack
 - Next.js App Router, TypeScript, Tailwind. Node runtime for all API routes.
-- Harness: src/lib/harness (Vercel AI SDK v7 + @ai-sdk/openai, model from OPENAI_MODEL).
+- Harness: src/lib/harness (Vercel AI SDK v7 + @ai-sdk/google, Gemini model from GEMINI_MODEL).
 - Memory: Cognee MCP at COGNEE_MCP_URL, called only from src/lib/harness/cognee.ts and memory.ts.
 - Market data: FMP MCP via @ai-sdk/mcp in src/lib/harness/market.ts.
 - DB: SQLite via better-sqlite3 in src/lib/db.ts. Auth in src/lib/auth.ts.
