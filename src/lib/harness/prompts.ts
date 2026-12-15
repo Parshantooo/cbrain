@@ -9,7 +9,9 @@ export function systemPrompt(user: Analyst, ticker: string, opts: { marketDataAv
     `${ticker} is ${companyName(ticker)}.`,
     '',
     'Rules:',
-    '1. Your first step is always recall_firm_memory. Use its result as "Desk memory".',
+    // The harness forces the desk memory recall on step 0. The tool name is left out so that no
+    // dataset-like token ("firm_") appears in the prompt.
+    '1. Your first step is always the desk memory recall. Use its result as "Desk memory".',
     '2. Get all figures from the market-data tools or from Desk memory. Never invent a number.',
     '   Give the fiscal period and the source (FMP or Desk memory) for each figure.',
     '3. Write the answer in three parts with these headings:',
