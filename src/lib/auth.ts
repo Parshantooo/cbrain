@@ -20,11 +20,22 @@ export function verifyPassword(pw: string, hash: string): Promise<boolean> {
 // Hash of a random string. Used when the user does not exist, so the timing matches a real check.
 export const DUMMY_HASH = bcrypt.hashSync(crypto.randomUUID(), 12);
 
+// The origin the browser used. Behind a tunnel or proxy, req.url is the local http URL, so the
+// public origin comes from X-Forwarded-Proto / X-Forwarded-Host (a cross-site page cannot set
+// those headers on a browser request without a CORS preflight, which we never allow).
+export function publicOrigin(req: Request): string {
+  const url = new URL(req.url);
+  const proto = req.headers.get('x-forwarded-proto')?.split(',')[0].trim();
+  const host = req.headers.get('x-forwarded-host')?.split(',')[0].trim();
+  if (!proto && !host) return url.origin;
+  return `${proto || url.protocol.replace(':', '')}://${host || url.host}`;
+}
+
 export function cookieOptions(req: Request) {
   return {
     httpOnly: true as const,
     sameSite: 'lax' as const,
-    secure: new URL(req.url).protocol === 'https:',
+    secure: publicOrigin(req).startsWith('https:'),
     path: '/' as const,
     maxAge: SESSION_SECONDS,
   };
@@ -79,5 +90,5 @@ export async function requireUserFromRequest(req: Request, db: DB = getDb()): Pr
 
 export function assertSameOrigin(req: Request): void {
   const origin = req.headers.get('origin');
-  if (!origin || origin !== new URL(req.url).origin) throw new HttpError(403, 'Forbidden.');
+  if (!origin || (origin !== new URL(req.url).origin && origin !== publicOrigin(req))) throw new HttpError(403, 'Forbidden.');
 }

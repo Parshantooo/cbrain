@@ -36,3 +36,9 @@ test('assertSameOrigin rejects missing or foreign Origin and accepts same origin
   expect(() => assertSameOrigin(post({ Origin: 'http://evil.test' }))).toThrow(HttpError);
   expect(() => assertSameOrigin(post({ Origin: 'http://localhost:3000' }))).not.toThrow();
 });
+test('assertSameOrigin accepts the public origin behind a tunnel and still rejects others', () => {
+  const tunneled = (origin: string) => new Request('http://localhost:3000/api/flags', { method: 'POST', headers: {
+    origin, 'x-forwarded-proto': 'https', 'x-forwarded-host': 'demo.trycloudflare.com' } });
+  expect(() => assertSameOrigin(tunneled('https://demo.trycloudflare.com'))).not.toThrow();
+  expect(() => assertSameOrigin(tunneled('https://evil.test'))).toThrow(HttpError);
+});
