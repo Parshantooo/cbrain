@@ -5,11 +5,17 @@ import { useEffect, useState } from 'react';
 type Check = { ok: boolean; detail: string };
 type Report = { cognee: Check; cogneeTools: Check & { tools: string[] }; market: Check };
 
-function Dot({ label, ok, title }: { label: string; ok: boolean | null; title: string }) {
-  const color = ok === null ? 'bg-slate-300' : ok ? 'bg-emerald-500' : 'bg-red-500';
+function Pill({ label, sub, ok, title }: { label: string; sub: string; ok: boolean | null; title: string }) {
+  const dot = ok === null ? 'bg-slate-300' : ok ? 'bg-emerald-500' : 'bg-red-500';
+  const ring = ok === false ? 'ring-red-200 bg-red-50' : 'ring-slate-200 bg-white';
   return (
-    <span className="flex items-center gap-1 text-xs text-slate-600" title={title}>
-      {label} <span className={`inline-block h-2.5 w-2.5 rounded-full ${color}`} />
+    <span title={title} className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs ring-1 ${ring}`}>
+      <span className="relative flex h-2 w-2">
+        {ok && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />}
+        <span className={`relative inline-flex h-2 w-2 rounded-full ${dot}`} />
+      </span>
+      <span className="font-medium text-slate-700">{label}</span>
+      <span className="hidden text-slate-400 lg:inline">{sub}</span>
     </span>
   );
 }
@@ -29,11 +35,12 @@ export default function HealthDots() {
     return () => { alive = false; clearInterval(t); };
   }, []);
   const memOk = r ? r.cognee.ok && r.cogneeTools.ok : null;
-  const memTitle = r ? (memOk ? 'Memory OK' : `Memory down: ${r.cognee.ok ? r.cogneeTools.detail : r.cognee.detail}`) : 'Checking…';
   return (
-    <span className="flex items-center gap-3">
-      <Dot label="Memory" ok={memOk} title={memTitle} />
-      <Dot label="Market data" ok={r ? r.market.ok : null} title={r ? (r.market.ok ? 'Market data OK' : `Market data down: ${r.market.detail}`) : 'Checking…'} />
+    <span className="flex items-center gap-2">
+      <Pill label="Memory" sub="Cognee MCP" ok={memOk}
+        title={r ? (memOk ? 'Firm memory online (Cognee MCP)' : `Memory down: ${r.cognee.ok ? r.cogneeTools.detail : r.cognee.detail}`) : 'Checking…'} />
+      <Pill label="Market data" sub="FMP MCP" ok={r ? r.market.ok : null}
+        title={r ? (r.market.ok ? 'Live market data online (FMP MCP)' : `Market data down: ${r.market.detail}`) : 'Checking…'} />
     </span>
   );
 }

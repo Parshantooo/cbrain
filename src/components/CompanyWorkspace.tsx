@@ -9,9 +9,9 @@ export default function CompanyWorkspace({ ticker, companyName, firmName }: { ti
   const [excerpt, setExcerpt] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   return (
-    <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-      <Chat ticker={ticker} companyName={companyName} onFlag={setExcerpt} />
-      <FlagLog ticker={ticker} refreshKey={refreshKey} />
+    <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+      <Chat ticker={ticker} companyName={companyName} firmName={firmName} onFlag={setExcerpt} />
+      <FlagLog ticker={ticker} firmName={firmName} refreshKey={refreshKey} />
       {excerpt !== null && (
         <FlagDialog ticker={ticker} companyName={companyName} firmName={firmName} excerpt={excerpt}
           onClose={() => setExcerpt(null)}
