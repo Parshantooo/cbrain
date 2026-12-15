@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9Y20R2HG4568V6333547N8S",
+  "strategy": "manual-commit",
+  "branch": "ux/demo-polish",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "package-lock.json",
+    "package.json",
+    "src/app/(app)/company/[ticker]/page.tsx",
+    "src/app/(app)/layout.tsx",
+    "src/components/Chat.tsx",
+    "src/components/CompanyBrain.tsx",
+    "src/components/CompanyWorkspace.tsx",
+    "src/components/DeskDashboard.tsx",
+    "src/components/FlagLog.tsx",
+    "src/components/Header.tsx",
+    "src/components/HealthDots.tsx",
+    "src/components/Markdown.tsx",
+    "src/lib/harness/prompts.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 28,
+    "cache_creation_tokens": 35494,
+    "cache_read_tokens": 7908697,
+    "output_tokens": 20328,
+    "api_call_count": 14
+  },
+  "redaction": {
+    "replacements": 114,
+    "layers": {
+      "betterleaks": 63,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 49,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
