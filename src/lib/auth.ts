@@ -90,5 +90,12 @@ export async function requireUserFromRequest(req: Request, db: DB = getDb()): Pr
 
 export function assertSameOrigin(req: Request): void {
   const origin = req.headers.get('origin');
-  if (!origin || (origin !== new URL(req.url).origin && origin !== publicOrigin(req))) throw new HttpError(403, 'Forbidden.');
+  if (!origin) throw new HttpError(403, 'Forbidden.');
+  if (origin === new URL(req.url).origin || origin === publicOrigin(req)) return;
+  // Proxies differ in which forwarded headers they send. The Host the request arrived on cannot be
+  // set by a cross-site page, so an Origin whose host equals it is same-origin.
+  let originHost: string;
+  try { originHost = new URL(origin).host; } catch { throw new HttpError(403, 'Forbidden.'); }
+  const arrivedOn = req.headers.get('x-forwarded-host')?.split(',')[0].trim() || req.headers.get('host') || new URL(req.url).host;
+  if (originHost !== arrivedOn) throw new HttpError(403, 'Forbidden.');
 }
