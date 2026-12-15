@@ -52,3 +52,24 @@ With Cache Components on, uncached data such as `cookies()` must sit inside a `<
 
 ### Checkpoint ID
 01M9XVP0MYCV4PFJ147YW51WP2 (commit 74236cd)
+
+## Remember timing and recall mode (2026-12-15)
+
+### Decision
+Keep D2: save flags with a background `remember`, and track the status in SQLite. Recall in `CHUNKS` mode with `only_context: false`. Send `node_set` tags.
+
+### What we tried
+`npm run smoke` against Cognee MCP (`cognee/cognee-mcp:main`, Gemini `gemini-3.8-flash` and `gemini-embedding-2`). The probe wrote one PRD 9.3 record (`record_id: smoke-probe-001`) to `smoke_test` with a blocking `remember`, then recalled it three ways: `only_context: true`, `only_context: false` and `search_type: CHUNKS`.
+
+### What we learned
+- The blocking `remember` took **126 s**. That is more than twice the MCP TypeScript SDK's 60 s default timeout, so a flag save in the request would time out.
+- `CHUNKS` returned the record word for word, header lines included (`record_id: smoke-probe-001`), with no LLM call. `only_context: true` also found it, but inside an LLM prompt wrapper. `only_context: false` (LLM completion) timed out at 45 s.
+- CHUNKS output puts a `[graph]` tag in front of each hit, and errors come back as plain `Error: ...` text, not as `isError`.
+- `node_set` is in the live `remember` schema.
+- A recall that names a missing dataset fails the whole call, so seed every firm dataset before the app runs.
+
+### What we changed
+`env.ts` defaults: `COGNEE_RECALL_SEARCH_TYPE=CHUNKS`, `COGNEE_RECALL_ONLY_CONTEXT=false`, `COGNEE_USE_NODE_SET=true`. `parseRecall` strips the `[graph]` tag and classifies plain-text errors. `remember` and `improve` throw on plain-text errors, so a failed write never shows as `stored`. Flags stay on a background `remember` (D2).
+
+### Checkpoint ID
+01M9XX2JDVVD7QF0FDP180WYDD (commit 3ba1b14)
