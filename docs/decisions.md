@@ -89,3 +89,21 @@ Free-tier quota is counted per model, and Cognee shares the key with the chat ag
 `.env.local` (`GEMINI_MODEL`) and `cognee.env` (`LLM_MODEL`), changed by the user; Cognee recreated. The embedding model did not change, so the seeded memory stays valid (no re-seed). `.env.example` now uses the Gemini key names and the Task 2.4 recall settings. The `env.ts` default stays `gemini-3.8-flash` (plan Task 1.1 test), so a paid key can switch back by editing `.env.local` only.
 
 ### Checkpoint ID
+
+## Acceptance, 2026-12-15
+
+Run against local Next.js dev, Cognee MCP (Gemini `gemini-3.5-flash-lite`, `gemini-embedding-2`), and live FMP.
+
+| Test | Result | Evidence |
+|---|---|---|
+| AT-1 Login | PASS | alice, bob, carol and dave get 200. A wrong password gets "Firm, username or password is incorrect." |
+| AT-2 Two sources | PASS | `npm run verify`: bob's recall has `seed-js-bob-aapl-001` and a `financial_snapshot`. |
+| AT-3 Runtime recall | PASS with note | Every turn logs `[cognee] recall firm_jane_street,public_financials`. First text token 8.7 s (target 8 s). It comes after the forced recall and one FMP call. Full answer 9.1 s (target 30 s). |
+| AT-4 Memory in the answer | PASS | Bob's answer names "Bob Patel (2026-11-20)" under "Desk memory". |
+| AT-5 Fresh start | PASS | Alice's red flag was `stored` in about 6 s. After a Next.js stop and `docker compose restart cognee-mcp`, bob's new chat cites "Alice Chen (2026-12-15) … red flag". |
+| AT-6 Isolation | PASS | Carol (RBC) sees only her own note: no Jane Street, Alice or Bob in the answer or the Memory card. `npm run verify` AT-6 also passes. |
+| AT-7 No invented numbers | PASS | FY2025 revenue in the answer, $416,161,000,000, equals FMP `statements` income-statement `revenue`. |
+| AT-8 Load-bearing | PASS | With Cognee stopped, the Memory card is `offline`, the answer has "Memory offline — desk view unavailable.", and `/api/health` reports Memory down. |
+| AT-11 Cognee restart only | PASS | After `docker compose start cognee-mcp`, the next question recalls normally with no Next.js restart. |
+
+Notes: the first-token time depends on Gemini latency, and on the free tier at that. The flag save returns 202 in 0.19 s (NFR-3).
