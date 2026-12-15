@@ -1,7 +1,7 @@
 import { assertSameOrigin, requireUserFromRequest } from '@/lib/auth';
 import { getDb, insertFlag, listFlags, setFlagStatus } from '@/lib/db';
 import { HttpError, toErrorResponse } from '@/lib/http';
-import { FlagBody, createFlag } from '@/lib/flags';
+import { FlagBody, createFlag, publicFlag } from '@/lib/flags';
 import { memory } from '@/lib/harness/memory';
 import { normalizeTicker } from '@/lib/tickers';
 
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       remember: (u, r) => memory.rememberRecord(u, r),
     });
     console.info('[flags] saved', row.id, row.ticker, 'indexing');
-    return Response.json(row, { status: 202 });
+    return Response.json(publicFlag(row), { status: 202 });
   } catch (err) {
     return toErrorResponse(err);
   }
@@ -31,7 +31,7 @@ export async function GET(req: Request) {
     const user = await requireUserFromRequest(req);
     const ticker = normalizeTicker(new URL(req.url).searchParams.get('ticker') ?? '');
     if (!ticker) throw new HttpError(400, 'Invalid ticker.');
-    return Response.json(listFlags(getDb(), user.firm.id, ticker));
+    return Response.json(listFlags(getDb(), user.firm.id, ticker).map(publicFlag));
   } catch (err) {
     return toErrorResponse(err);
   }

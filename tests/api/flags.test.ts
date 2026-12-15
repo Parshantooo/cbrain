@@ -23,3 +23,8 @@ test('POST returns 202 and the flag is visible to the same firm only', async () 
   expect(await (await GET(await req('GET', alice, { qs: '?ticker=AAPL' }))).json()).toHaveLength(1);
   expect(await (await GET(await req('GET', carol, { qs: '?ticker=AAPL' }))).json()).toHaveLength(0);
 });
+test('flag responses do not include the Cognee dataset name', async () => {
+  const posted = await (await POST(await req('POST', alice, { body }))).json();
+  const listed = await (await GET(await req('GET', alice, { qs: '?ticker=AAPL' }))).json();
+  expect(JSON.stringify([posted, listed])).not.toMatch(/firm_|"dataset"/);
+});

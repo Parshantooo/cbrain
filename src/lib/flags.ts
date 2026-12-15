@@ -28,6 +28,13 @@ export const FlagBody = z.strictObject({
 });
 export type FlagInput = z.infer<typeof FlagBody>;
 
+// API responses leave out the internal Cognee dataset name. The browser has no use for it.
+export function publicFlag<T extends { dataset: string }>(row: T): Omit<T, 'dataset'> {
+  const { dataset: _dataset, ...rest } = row;
+  void _dataset;
+  return rest;
+}
+
 export function toExcerpt(text: string): string {
   return text.length > EXCERPT_MAX ? text.slice(0, EXCERPT_MAX) : text;
 }
