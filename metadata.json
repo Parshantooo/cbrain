@@ -3,7 +3,7 @@
   "checkpoint_id": "01M9XX2JDVVD7QF0FDP180WYDD",
   "strategy": "manual-commit",
   "branch": "build/cbrain",
-  "checkpoints_count": 6,
+  "checkpoints_count": 10,
   "files_touched": [
     "scripts/smoke.ts",
     "src/lib/env.ts",
@@ -19,25 +19,32 @@
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
       "prompt": "/0/prompt.txt"
+    },
+    {
+      "metadata": "/1/metadata.json",
+      "transcript": "/1/full.jsonl",
+      "compact_transcript": "/1/transcript.jsonl",
+      "content_hash": "/1/content_hash.txt",
+      "prompt": "/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 64,
-    "cache_creation_tokens": 45123,
-    "cache_read_tokens": 6706290,
-    "output_tokens": 21657,
-    "api_call_count": 27
+    "input_tokens": 82,
+    "cache_creation_tokens": 57183,
+    "cache_read_tokens": 8842115,
+    "output_tokens": 26453,
+    "api_call_count": 36
   },
   "redaction": {
-    "replacements": 60,
+    "replacements": 203,
     "layers": {
-      "betterleaks": 20,
+      "betterleaks": 28,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 40,
+      "credential_value": 151,
       "credentialed_uri": 0,
       "entropy": 0,
-      "key_context": 0,
+      "key_context": 24,
       "provider_token": 0,
       "shell_stdin": 0
     }

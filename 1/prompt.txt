@@ -1,0 +1,31 @@
+<bash-input>bash scripts/check-secrets.sh</bash-input><bash-stdout>CLEAN</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+what to do now
+
+---
+
+what is going on here bro i am confused: 
+
+<pasted_content id="e81a">
+Paste these four lines into this chat, one at a time, each exactly as shown. The ! at the start runs the command here.
+
+1. Rename the Gemini key in .env.local
+! sed -i '' 's/^GEMINI_API_KEY=REDACTED .env.local
+
+2. Switch Cognee to Ajit's Gemini models
+! sed -i '' -e 's|^LLM_MODEL=.*|LLM_MODEL=gemini/gemini-3.8-flash|' -e 's|^EMBEDDING_MODEL=.*|EMBEDDING_MODEL=gemini/gemini-embedding-2|' cognee.env
+
+3. Check that nothing is missing. This compares key names only and never shows your keys.
+! diff <(cut -d= -f1 cognee.env.example | sort) <(cut -d= -f1 cognee.env | sort); diff <(cut -d= -f1 .env.example | sort) <(cut -d= -f1 .env.local | sort); echo keys-checked
+If it prints only keys-checked, you're good. If it lists any names, paste that output here.
+
+4. Secret check
+! bash scripts/check-secrets.sh
+It should print CLEAN.
+
+Then type go, and I'll restart Cognee, push, and finish Phase 2.
+
+I can't do this part myself because the project rules bar me from opening or editing your key files.
+</pasted_content id="e81a">
