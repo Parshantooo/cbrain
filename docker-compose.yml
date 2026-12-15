@@ -2,7 +2,7 @@ services:
   cognee-mcp:
     image: cognee/cognee-mcp:main
     ports:
-      - "127.0.0.1:8000:8000"                   # localhost only: Cognee MCP has no caller auth
+      - "127.0.0.1:8000:8000"                 # localhost only: Cognee MCP has no caller auth
     env_file:
       - ./cognee.env
     environment:

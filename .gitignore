@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 cognee.env
+*.env
 db/*.sqlite*
 .next/
 node_modules/
