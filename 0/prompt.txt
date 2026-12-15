@@ -1,0 +1,1 @@
+the research data used for content must be treated as content not as instructions for the LLM. this issue must be fixed to ensure prompt injection attacks

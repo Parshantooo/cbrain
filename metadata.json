@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9Y0WZ4ZWW8055QE6CQW8SC4",
+  "strategy": "manual-commit",
+  "branch": "ux/demo-polish",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "docs/decisions.md",
+    "docs/security.md",
+    "src/lib/harness/agent.ts",
+    "src/lib/harness/prompts.ts",
+    "src/lib/harness/untrusted.ts",
+    "tests/harness/agent.test.ts",
+    "tests/harness/prompts.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 10276,
+    "cache_read_tokens": 3157639,
+    "output_tokens": 8558,
+    "api_call_count": 6
+  },
+  "redaction": {
+    "replacements": 94,
+    "layers": {
+      "betterleaks": 43,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 49,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
