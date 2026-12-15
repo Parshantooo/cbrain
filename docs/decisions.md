@@ -35,3 +35,20 @@ Cognee passes model names to LiteLLM unchanged, so the `gemini/` prefix is requi
 
 ### Checkpoint ID
 01M9XSFYXC9B5AJHZPMRYGFHY1 (commit b28c677)
+
+## Next.js 16 scaffold: cacheComponents off, @types/node 24 (2026-12-15)
+
+### Decision
+Turn off `cacheComponents` and `partialPrefetching` from the create-next-app 16.5 template. Use `@types/node@^24`.
+
+### What we tried
+The default scaffold sets `cacheComponents: true`. Our auth guard reads `cookies()` in the `(app)` server layout (plan Task 1.4, no middleware).
+
+### What we learned
+With Cache Components on, uncached data such as `cookies()` must sit inside a `<Suspense>` boundary, or the build fails. vitest 5 needs `@types/node` 22 or later as a peer, and the scaffold pins 20.
+
+### What we changed
+`next.config.ts` keeps only `poweredByHeader: false`, `serverExternalPackages`, the Tailwind turbopack rule and `headers()`. Every page is rendered on demand behind the session guard.
+
+### Checkpoint ID
+01M9XVP0MYCV4PFJ147YW51WP2 (commit 74236cd)
