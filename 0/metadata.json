@@ -1,0 +1,56 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XXF3FW73NF1F1BBZX5DF89",
+  "session_id": "7059b40c-ed1e-4ffc-b2d6-fef942b0c480",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-15T22:34:15.135358Z",
+  "branch": "build/cbrain",
+  "checkpoints_count": 6,
+  "save_step_count": 1,
+  "files_touched": [
+    "src/app/(app)/company/[ticker]/page.tsx",
+    "src/app/(app)/page.tsx",
+    "src/app/api/flags/recent/route.ts",
+    "src/components/Chat.tsx",
+    "src/components/Header.tsx",
+    "src/components/HealthDots.tsx",
+    "src/components/Markdown.tsx",
+    "src/components/MemoryCard.tsx",
+    "src/components/ToolChip.tsx"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "b46d80f2aae6",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 18,
+    "cache_creation_tokens": 12243,
+    "cache_read_tokens": 2660645,
+    "output_tokens": 10786,
+    "api_call_count": 9
+  },
+  "session_token_usage": {
+    "input_tokens": 262,
+    "cache_creation_tokens": 272601,
+    "cache_read_tokens": 25606881,
+    "output_tokens": 107422,
+    "api_call_count": 125
+  },
+  "redaction": {
+    "replacements": 67,
+    "layers": {
+      "betterleaks": 24,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 43,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 9
+  }
+}
