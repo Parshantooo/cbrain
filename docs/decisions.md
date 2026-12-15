@@ -73,3 +73,19 @@ Keep D2: save flags with a background `remember`, and track the status in SQLite
 
 ### Checkpoint ID
 01M9XX2JDVVD7QF0FDP180WYDD (commit 3ba1b14)
+
+## Gemini free-tier quota: run on gemini-3.5-flash-lite (2026-12-15)
+
+### Decision
+Run the chat model (`GEMINI_MODEL`) and the Cognee LLM (`LLM_MODEL`) on `gemini-3.5-flash-lite`. Keep embeddings on `gemini/gemini-embedding-2`.
+
+### What we tried
+After the smoke probe, the five-file memory seed and two live chats, every `gemini-3.8-flash` call returned HTTP 429 "You exceeded your current quota". A single call to `gemini-3.5-flash-lite` with the same key worked.
+
+### What we learned
+Free-tier quota is counted per model, and Cognee shares the key with the chat agent. One `remember` makes several LLM calls (entity extraction during cognify), so seeding uses up the quota fast. Gemini also returned 503 "ServiceUnavailable" during the seed; Cognee retried and completed.
+
+### What we changed
+`.env.local` (`GEMINI_MODEL`) and `cognee.env` (`LLM_MODEL`), changed by the user; Cognee recreated. The embedding model did not change, so the seeded memory stays valid (no re-seed). `.env.example` now uses the Gemini key names and the Task 2.4 recall settings. The `env.ts` default stays `gemini-3.8-flash` (plan Task 1.1 test), so a paid key can switch back by editing `.env.local` only.
+
+### Checkpoint ID
