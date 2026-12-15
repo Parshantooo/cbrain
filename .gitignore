@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+cognee.env
+db/*.sqlite*
+.next/
+node_modules/
+CLAUDE.local.md
+.DS_Store
+*.pem
