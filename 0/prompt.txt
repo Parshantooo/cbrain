@@ -1,0 +1,1 @@
+[Image #3] in this chat conversation, the financial data or any data provided specific to years, quarters, etc or numbers, must be provided in a user friendly context. Also the answers must be contextualized to the question. Update the prompt that generates this
