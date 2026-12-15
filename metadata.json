@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XX9YTJXKN6GMYPBVABSGKX",
+  "strategy": "manual-commit",
+  "branch": "build/cbrain",
+  "checkpoints_count": 6,
+  "files_touched": [
+    "data/financials/AAPL.md",
+    "data/financials/NVDA.md",
+    "data/notes/jane_street/2026-11-20_bob_AAPL_services.md",
+    "data/notes/jane_street/2026-12-02_alice_NVDA_supply.md",
+    "data/notes/rbc_capital_markets/2026-11-28_carol_AAPL_hardware.md",
+    "scripts/seed-memory.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 2,
+    "cache_creation_tokens": 1073,
+    "cache_read_tokens": 286401,
+    "output_tokens": 152,
+    "api_call_count": 1
+  },
+  "redaction": {
+    "replacements": 65,
+    "layers": {
+      "betterleaks": 22,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 43,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
