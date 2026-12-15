@@ -1,0 +1,9 @@
+push everything and the final product to github to see the prgress as submission is soon so let's see what is going on
+
+---
+
+what is the username and password for jane street
+
+---
+
+[Image #1] so we dont have an api key or something why is it causing issues
