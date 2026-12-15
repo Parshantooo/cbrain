@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>buefh5tha</task-id>
+<tool-use-id>toolu_01HfGaWMxVM2unDT2QevL8fx</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-parshantkumar-cbrain/7059b40c-ed1e-4ffc-b2d6-fef942b0c480/tasks/buefh5tha.output</output-file>
+<status>completed</status>
+<summary>Background command "Poll until the flag leaves indexing" completed (exit code 0)</summary>
+</task-notification>
