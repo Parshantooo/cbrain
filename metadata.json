@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XXTSBV5GVDG2Q49V8G2F0T",
+  "strategy": "manual-commit",
+  "branch": "build/cbrain",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/app/api/flags/recent/route.ts",
+    "src/app/api/flags/route.ts",
+    "src/lib/flags.ts",
+    "tests/api/flags.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 2,
+    "cache_creation_tokens": 1575,
+    "cache_read_tokens": 325417,
+    "output_tokens": 549,
+    "api_call_count": 1
+  },
+  "redaction": {
+    "replacements": 71,
+    "layers": {
+      "betterleaks": 28,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 43,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
