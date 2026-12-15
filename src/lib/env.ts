@@ -21,8 +21,12 @@ const EnvSchema = z.object({
   MARKET_DATA: z.enum(['fmp', 'edgar']).default('fmp'),
   EDGAR_MCP_URL: z.string().url().default('http://localhost:8100/mcp'),
   COGNEE_USE_NODE_SET: bool(true),
-  COGNEE_RECALL_ONLY_CONTEXT: bool(true),
-  COGNEE_RECALL_SEARCH_TYPE: optionalString,
+  // Defaults from the Task 2.4 smoke probe: CHUNKS returns the record text with its headers.
+  COGNEE_RECALL_ONLY_CONTEXT: bool(false),
+  COGNEE_RECALL_SEARCH_TYPE: z
+    .string()
+    .optional()
+    .transform((v) => (v === undefined ? 'CHUNKS' : v.trim() === '' ? undefined : v.trim())),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

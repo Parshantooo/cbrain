@@ -36,3 +36,7 @@ test('improveFirm calls improve on the firm dataset', async () => {
   const r = rec(); await createMemory(r.call, cfg).improveFirm(carol);
   expect(r.calls[0]).toMatchObject({ name: 'improve', timeoutMs: 180_000, args: { dataset_name: 'firm_rbc_capital_markets' } });
 });
+test('rememberRecord rejects when Cognee reports the failure as plain text', async () => {
+  const m = createMemory(async () => 'Error: Remember failed: LLM quota', cfg);
+  await expect(m.rememberRecord(alice, flagRow())).rejects.toThrow(/Remember failed/);
+});

@@ -16,3 +16,8 @@ test('parses boolean flags and treats empty search type as unset', () => {
   expect(e.COGNEE_USE_NODE_SET).toBe(false);
   expect(e.COGNEE_RECALL_SEARCH_TYPE).toBeUndefined();
 });
+test('recall defaults follow the Task 2.4 probe (CHUNKS, only_context false)', () => {
+  const e = parseEnv(base);
+  expect(e.COGNEE_RECALL_SEARCH_TYPE).toBe('CHUNKS');
+  expect(e.COGNEE_RECALL_ONLY_CONTEXT).toBe(false);
+});

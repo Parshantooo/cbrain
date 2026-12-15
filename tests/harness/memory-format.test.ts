@@ -61,3 +61,11 @@ test('an error returned as plain text is classified, not shown as memory', () =>
   expect(parseRecall("Error: Recall failed: DatasetNotFoundError: Dataset(s) not found: 'firm_x'", {})).toEqual({ state: 'empty', items: [] });
   expect(parseRecall('Error: Recall failed: LLM timeout', {})).toEqual({ state: 'offline', items: [], message: 'MEMORY_OFFLINE' });
 });
+// Live CHUNKS output (Task 2.4 probe) prefixes each hit with "[graph] ".
+test('a [graph] prefix on the prose line stays with its own record', () => {
+  const live = `2 memories found (2 from firm_jane_street)\n[graph] Analyst Bob Patel (bob) at Jane Street wrote a note.\n${block({})}\n[graph] Analyst Alice Chen (alice) at Jane Street wrote a note.\n${block({ analyst: 'alice', id: 'a1' })}`;
+  const r = parseRecall(live, {});
+  expect(r.items).toHaveLength(2);
+  expect(r.items[1].text.startsWith('Analyst Alice Chen')).toBe(true);
+  expect(JSON.stringify(r)).not.toMatch(/\[graph\]|firm_/);
+});

@@ -71,6 +71,7 @@ function sanitize(text: string): string {
   return text
     .split('\n')
     .filter((l) => !/^\s*refs:/i.test(l) && !DATASET_WORD.test(l))
+    .map((l) => l.replace(/^\s*\[(graph|chunk|session|trace)\]\s*/i, ''))   // CHUNKS output tags each hit
     .join('\n')
     .trim();
 }
@@ -159,6 +160,13 @@ export type Memory = {
   recallText(ts: ScriptDataset[], query: string, opts?: { onlyContext?: boolean; searchType?: string }): Promise<string>;
 };
 
+// Live Cognee can report a failed write as plain text instead of isError.
+async function write(call: CallCognee, name: string, args: Record<string, unknown>): Promise<string> {
+  const out = await call(name, args, WRITE_MS);
+  if (/^\s*error\b/i.test(out)) throw new CogneeToolError(name, out.slice(0, 500));
+  return out;
+}
+
 export function createMemory(call: CallCognee, cfg: MemoryConfig): Memory {
   const firmDataset = (user: Analyst) => datasetFor({ firmSlug: user.firm.slug });
   return {
@@ -183,23 +191,23 @@ export function createMemory(call: CallCognee, cfg: MemoryConfig): Memory {
       }
     },
     async rememberRecord(user, rec) {
-      await call('remember', {
+      await write(call, 'remember', {
         data: formatMemoryRecord(user, rec),
         dataset_name: firmDataset(user),
         ...(cfg.useNodeSet ? { node_set: nodeSetFor(user, rec) } : {}),
         self_improvement: false,
-      }, WRITE_MS);
+      });
     },
     async improveFirm(user) {
-      await call('improve', { dataset_name: firmDataset(user) }, WRITE_MS);
+      await write(call, 'improve', { dataset_name: firmDataset(user) });
     },
     rememberText(t, text, nodeSet) {
-      return call('remember', {
+      return write(call, 'remember', {
         data: text,
         dataset_name: datasetFor(t),
         ...(cfg.useNodeSet && nodeSet?.length ? { node_set: nodeSet } : {}),
         self_improvement: false,
-      }, WRITE_MS);
+      });
     },
     recallText(ts, query, opts = {}) {
       const searchType = opts.searchType ?? cfg.searchType;
