@@ -83,7 +83,7 @@ export default function Chat({ ticker, companyName, onFlag }: { ticker: string; 
           );
         })}
         {status === 'submitted' && <div className="text-xs text-slate-500">Thinking…</div>}
-        {error && <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">The answer could not be completed. Try again.</div>}
+        {error && <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{error.message || 'The answer could not be completed. Try again.'}</div>}
       </div>
 
       <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-slate-200 p-3">

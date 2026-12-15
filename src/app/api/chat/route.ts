@@ -6,8 +6,10 @@ import { env } from '@/lib/env';
 import { ChatBody, buildTools } from '@/lib/harness/agent';
 import { openMarketData } from '@/lib/harness/market';
 import { systemPrompt } from '@/lib/harness/prompts';
+import { chatErrorMessage } from '@/lib/chat-errors';
 
 export const runtime = 'nodejs';
+
 export const maxDuration = 120;
 
 export async function POST(req: Request) {
@@ -46,7 +48,7 @@ export async function POST(req: Request) {
       stream: toUIMessageStream({
         stream: result.stream,
         tools,
-        onError: () => 'The answer could not be completed. Try again.',
+        onError: (error) => chatErrorMessage(error),
       }),
     });
   } catch (err) {
