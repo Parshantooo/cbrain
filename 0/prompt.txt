@@ -1,0 +1,17 @@
+<task-notification>
+<task-id>bji8jhmgp</task-id>
+<tool-use-id>toolu_01CP7BNUQ9b4PAgyfYZN5Sb7</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-parshantkumar-cbrain/7059b40c-ed1e-4ffc-b2d6-fef942b0c480/tasks/bji8jhmgp.output</output-file>
+<status>failed</status>
+<summary>Background command "Start Cloudflare quick tunnel to the app" failed with exit code 1</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bkomopu9s</task-id>
+<tool-use-id>toolu_01PhDp2cNCzD9pMskqCi74oL</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-parshantkumar-cbrain/7059b40c-ed1e-4ffc-b2d6-fef942b0c480/tasks/bkomopu9s.output</output-file>
+<status>completed</status>
+<summary>Background command "Document and commit prompt-injection fix" completed (exit code 0)</summary>
+</task-notification>
