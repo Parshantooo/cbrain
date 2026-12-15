@@ -25,7 +25,7 @@ const when = (iso: string) =>
     ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
     : new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 
-export default function FlagLog({ ticker, firmName, refreshKey }: { ticker: string; firmName: string; refreshKey: number }) {
+export default function FlagLog({ ticker, firmName, refreshKey, variant = 'aside' }: { ticker: string; firmName: string; refreshKey: number; variant?: 'aside' | 'panel' }) {
   const [flags, setFlags] = useState<Flag[]>([]);
   const load = useCallback(
     () =>
@@ -49,12 +49,12 @@ export default function FlagLog({ ticker, firmName, refreshKey }: { ticker: stri
   }, [indexing, load]);
 
   return (
-    <aside className="flex w-full flex-col border-t border-slate-200 bg-white lg:w-96 lg:border-l lg:border-t-0">
+    <aside className={variant === 'panel' ? 'flex w-full flex-col rounded-xl border border-slate-200 bg-white shadow-sm' : 'flex w-full flex-col border-t border-slate-200 bg-white lg:w-96 lg:border-l lg:border-t-0'}>
       <div className="border-b border-slate-200 px-5 py-2.5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Desk memory log · {ticker}</h2>
         <p className="text-[11px] text-slate-400">Notes and flags stored in {firmName} memory. New flags appear here live.</p>
       </div>
-      <ul className="flex-1 space-y-2.5 overflow-y-auto p-4">
+      <ul className={variant === 'panel' ? 'grid gap-2.5 p-4 md:grid-cols-2 xl:grid-cols-3' : 'flex-1 space-y-2.5 overflow-y-auto p-4'}>
         {flags.length === 0 && <li className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">No desk memory for {ticker} yet. Flag an answer to start it.</li>}
         {flags.map((f) => (
           <li key={f.id} className="rounded-xl border border-slate-200 p-3 text-xs shadow-sm">

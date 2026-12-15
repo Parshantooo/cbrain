@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Chat from './Chat';
-import FlagLog from './FlagLog';
+import DeskDashboard from './DeskDashboard';
 import FlagDialog from './FlagDialog';
 
 export default function CompanyWorkspace({ ticker, companyName, firmName }: { ticker: string; companyName: string; firmName: string }) {
@@ -10,8 +10,10 @@ export default function CompanyWorkspace({ ticker, companyName, firmName }: { ti
   const [refreshKey, setRefreshKey] = useState(0);
   return (
     <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-      <Chat ticker={ticker} companyName={companyName} firmName={firmName} onFlag={setExcerpt} />
-      <FlagLog ticker={ticker} firmName={firmName} refreshKey={refreshKey} />
+      <div className="flex min-h-0 w-full flex-col border-r border-slate-200 bg-white lg:w-[440px] lg:shrink-0 xl:w-[480px]">
+        <Chat ticker={ticker} companyName={companyName} firmName={firmName} onFlag={setExcerpt} />
+      </div>
+      <DeskDashboard ticker={ticker} companyName={companyName} firmName={firmName} refreshKey={refreshKey} />
       {excerpt !== null && (
         <FlagDialog ticker={ticker} companyName={companyName} firmName={firmName} excerpt={excerpt}
           onClose={() => setExcerpt(null)}
