@@ -12,7 +12,7 @@ export default function SignOutButton() {
         router.push('/login');
         router.refresh();
       }}
-      className="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-100"
+      className="ml-1 rounded-md px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-slate-900"
     >
       Sign out
     </button>

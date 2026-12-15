@@ -40,13 +40,13 @@ export default function FlagDialog({ ticker, companyName, firmName, excerpt, onC
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-lg space-y-3 rounded-lg bg-white p-5 shadow-xl">
-        <h3 className="font-semibold">Flag this answer to {firmName} memory</h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+      <div className="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
+        <div><h3 className="text-lg font-semibold">⚑ Save to {firmName} memory</h3><p className="text-xs text-slate-500">Colleagues&apos; future answers on {ticker} will recall this. It is written to your firm&apos;s Cognee dataset in the background.</p></div>
         <p className="text-sm"><span className="text-slate-500">Company</span> {ticker} — {companyName}</p>
         <label className="block text-sm">
           <span className="text-slate-700">Aspect (required)</span>
-          <select value={aspect} onChange={(e) => setAspect(e.target.value as Aspect)} className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5">
+          <select value={aspect} onChange={(e) => setAspect(e.target.value as Aspect)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
             <option value="">Choose…</option>
             {ASPECTS.map((a) => <option key={a} value={a}>{a.replace('_', ' ')}</option>)}
           </select>
@@ -64,19 +64,19 @@ export default function FlagDialog({ ticker, companyName, firmName, excerpt, onC
         <label className="block text-sm">
           <span className="text-slate-700">Comment</span>
           <textarea value={comment} onChange={(e) => setComment(e.target.value.slice(0, COMMENT_MAX))} rows={3}
-            className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5" />
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
           <span className="text-xs text-slate-500">{comment.length}/{COMMENT_MAX}</span>
         </label>
         <div className="text-sm">
           <span className="text-slate-700">Excerpt (read-only, first {text.length} characters)</span>
           <pre className="mt-1 max-h-32 overflow-auto whitespace-pre-wrap rounded bg-slate-50 p-2 text-xs text-slate-600">{text}</pre>
         </div>
-        <p className="text-xs font-medium text-slate-600">Visible to: {firmName} analysts only</p>
+        <p className="rounded-lg bg-indigo-50 px-3 py-2 text-xs font-medium text-indigo-700">🔒 Visible to: {firmName} analysts only</p>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded border border-slate-300 px-3 py-1.5 text-sm">Cancel</button>
+          <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 text-sm text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50">Cancel</button>
           <button type="button" onClick={save} disabled={!aspect || !stance || saving}
-            className="rounded bg-slate-900 px-3 py-1.5 text-sm text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save flag'}</button>
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-40">{saving ? 'Saving…' : 'Save to memory'}</button>
         </div>
       </div>
     </div>
