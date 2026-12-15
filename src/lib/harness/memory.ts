@@ -1,5 +1,6 @@
 // The only module that names Cognee datasets. The model never sees a dataset name.
-import { CogneeToolError } from './cognee';
+import { CogneeToolError, callCognee, type CallCognee } from './cognee';
+import { env } from '../env';
 import { companyName as companyNameFor } from '../tickers';
 import type { FlagRow } from '../db';
 import type { Analyst, MemoryItem, RecallResult } from './types';
@@ -141,3 +142,97 @@ export function classifyRecallError(err: unknown): RecallResult {
   if (err instanceof CogneeToolError && EMPTY_ERR.test(err.detail)) return EMPTY;
   return OFFLINE;
 }
+
+// ---------- I/O (PRD 10.4) ----------
+
+
+const RECALL_MS = 45_000;
+const WRITE_MS = 180_000;
+
+export type MemoryConfig = { useNodeSet: boolean; onlyContext: boolean; searchType?: string };
+
+export type Memory = {
+  recallFirmMemory(user: Analyst, question: string, ticker?: string): Promise<RecallResult>;
+  rememberRecord(user: Analyst, rec: FlagRow): Promise<void>;
+  improveFirm(user: Analyst): Promise<void>;
+  rememberText(t: ScriptDataset, text: string, nodeSet?: string[]): Promise<string>;
+  recallText(ts: ScriptDataset[], query: string, opts?: { onlyContext?: boolean; searchType?: string }): Promise<string>;
+};
+
+export function createMemory(call: CallCognee, cfg: MemoryConfig): Memory {
+  const firmDataset = (user: Analyst) => datasetFor({ firmSlug: user.firm.slug });
+  return {
+    async recallFirmMemory(user, question, ticker) {
+      const started = Date.now();
+      try {
+        const text = await call('recall', {
+          query: ticker ? `${ticker}: ${question}` : question,
+          datasets: `${firmDataset(user)},${PUBLIC_DATASET}`,
+          top_k: 10,
+          include_references: true,
+          only_context: cfg.onlyContext,
+          ...(cfg.searchType ? { search_type: cfg.searchType } : {}),
+        }, RECALL_MS);
+        const result = parseRecall(text, ticker ? { ticker, companyName: companyNameFor(ticker) } : {});
+        console.info('[memory] recall', result.state, `${result.items.length} items`, `${Date.now() - started}ms`);
+        return result;
+      } catch (err) {
+        const result = classifyRecallError(err);
+        console.info('[memory] recall', result.state, `${Date.now() - started}ms`);
+        return result;
+      }
+    },
+    async rememberRecord(user, rec) {
+      await call('remember', {
+        data: formatMemoryRecord(user, rec),
+        dataset_name: firmDataset(user),
+        ...(cfg.useNodeSet ? { node_set: nodeSetFor(user, rec) } : {}),
+        self_improvement: false,
+      }, WRITE_MS);
+    },
+    async improveFirm(user) {
+      await call('improve', { dataset_name: firmDataset(user) }, WRITE_MS);
+    },
+    rememberText(t, text, nodeSet) {
+      return call('remember', {
+        data: text,
+        dataset_name: datasetFor(t),
+        ...(cfg.useNodeSet && nodeSet?.length ? { node_set: nodeSet } : {}),
+        self_improvement: false,
+      }, WRITE_MS);
+    },
+    recallText(ts, query, opts = {}) {
+      const searchType = opts.searchType ?? cfg.searchType;
+      return call('recall', {
+        query,
+        datasets: ts.map(datasetFor).join(','),
+        top_k: 10,
+        include_references: true,
+        only_context: opts.onlyContext ?? cfg.onlyContext,
+        ...(searchType ? { search_type: searchType } : {}),
+      }, RECALL_MS);
+    },
+  };
+}
+
+let defaultMemory: Memory | undefined;
+function getDefaultMemory(): Memory {
+  if (!defaultMemory) {
+    const e = env();
+    defaultMemory = createMemory(callCognee, {
+      useNodeSet: e.COGNEE_USE_NODE_SET,
+      onlyContext: e.COGNEE_RECALL_ONLY_CONTEXT,
+      searchType: e.COGNEE_RECALL_SEARCH_TYPE,
+    });
+  }
+  return defaultMemory;
+}
+
+// Lazy, so importing this module does not read the environment.
+export const memory: Memory = {
+  recallFirmMemory: (...a) => getDefaultMemory().recallFirmMemory(...a),
+  rememberRecord: (...a) => getDefaultMemory().rememberRecord(...a),
+  improveFirm: (...a) => getDefaultMemory().improveFirm(...a),
+  rememberText: (...a) => getDefaultMemory().rememberText(...a),
+  recallText: (...a) => getDefaultMemory().recallText(...a),
+};
