@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { MemoryItem, RecallResult } from '@/lib/harness/types';
-import { STANCE_STYLE, stanceLabel, aspectLabel } from './ui';
+import { STANCE_STYLE, stanceLabel, aspectLabel, friendlyDate } from './ui';
 
 function Chip({ it, i, active, onClick }: { it: MemoryItem; i: number; active: boolean; onClick: () => void }) {
   const isPublic = it.scope === 'public';
@@ -13,7 +13,7 @@ function Chip({ it, i, active, onClick }: { it: MemoryItem; i: number; active: b
       {isPublic ? (
         <><span>📊</span><span className="font-medium">{it.ticker ?? 'Public'} financial snapshot</span><span className="text-slate-400">· public · FMP</span></>
       ) : it.analyst ? (
-        <><span className="font-semibold">{it.analyst}</span><span>· {aspectLabel(it.aspect)}</span><span>· {stanceLabel(it.stance)}</span>{it.date && <span className="opacity-70">· {it.date.slice(0, 10)}</span>}{it.kind && <span className="opacity-60">· {it.kind === 'note' ? 'note' : it.kind}</span>}</>
+        <><span className="font-semibold">{it.analyst}</span><span>· {aspectLabel(it.aspect)}</span><span>· {stanceLabel(it.stance)}</span>{it.date && <span className="opacity-70">· {friendlyDate(it.date)}</span>}{it.kind && <span className="opacity-60">· {it.kind === 'note' ? 'note' : it.kind}</span>}</>
       ) : (
         <span className="font-medium">Desk memory {i + 1}</span>
       )}
