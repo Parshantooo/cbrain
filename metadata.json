@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01M9XZH8B8VDR25RG650ZPWNYK",
+  "strategy": "manual-commit",
+  "branch": "build/cbrain",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/components/Chat.tsx",
+    "src/lib/chat-request.ts",
+    "tests/lib/chat-request.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 42,
+    "cache_creation_tokens": 398374,
+    "cache_read_tokens": 7216457,
+    "output_tokens": 9475,
+    "api_call_count": 19
+  },
+  "redaction": {
+    "replacements": 92,
+    "layers": {
+      "betterleaks": 41,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 49,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
