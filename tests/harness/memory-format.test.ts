@@ -69,3 +69,10 @@ test('a [graph] prefix on the prose line stays with its own record', () => {
   expect(r.items[1].text.startsWith('Analyst Alice Chen')).toBe(true);
   expect(JSON.stringify(r)).not.toMatch(/\[graph\]|firm_/);
 });
+// Live only_context=true output wraps the hits in a prompt (seen in Task 2.5).
+test('the only_context prompt wrapper is not returned as a memory item', () => {
+  const live = "1 memory found\nThe question is: `AAPL: view?`\nAnswer using this sectioned context. Do not use information outside the context.\n\nContext:\n`## Relevant passages\n" + block({});
+  const r = parseRecall(live, { ticker: 'AAPL' });
+  expect(r.items).toHaveLength(1);
+  expect(r.items[0].recordId).toBe('seed-js-bob-aapl-001');
+});

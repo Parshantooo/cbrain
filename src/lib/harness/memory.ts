@@ -66,6 +66,8 @@ const OFFLINE: RecallResult = { state: 'offline', items: [], message: 'MEMORY_OF
 const EMPTY_ERR = /DatasetNotFoundError|RecallPreconditionError|no matching memories/i;
 const DATASET_WORD = /firm_|public_financials|cbrain_dev|smoke_test/;
 const SUMMARY = /^\s*\d+\s+memor(y|ies)\s+found/i;
+// only_context=true wraps the hits in a prompt; that wrapper is not a memory.
+const WRAPPER = /^(The question is:|Answer using this sectioned context|Context:|`?## Relevant passages`?|`)\s*/;
 
 function sanitize(text: string): string {
   return text
@@ -124,7 +126,7 @@ export function parseRecall(text: string, opts: { ticker?: string; companyName?:
   }
 
   const items: MemoryItem[] = [];
-  const pre = preamble.split('\n').filter((l) => !SUMMARY.test(l)).join('\n').trim();
+  const pre = preamble.split('\n').filter((l) => !SUMMARY.test(l) && !WRAPPER.test(l.trim()) && l.trim() !== '').join('\n').trim();
   if (pre) items.push({ text: pre, scope: 'firm' });
   items.push(...blocks.map(parseBlock));
 
