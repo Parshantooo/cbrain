@@ -1,0 +1,35 @@
+<bash-input>cp cognee.env.example cognee.env && cp .env.example .env.local && chmod 600 cognee.env .env.local</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+Steps 1–3 done
+
+---
+
+<bash-input>cp cognee.env.example cognee.env && cp .env.example .env.local && chmod 600 cognee.env .env.local</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+<bash-input>cp cognee.env.example cognee.env && cp .env.example .env.local && chmod 600 cognee.env .env.local</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+<bash-input>openssl rand -base64 32</bash-input><bash-stdout>••••••••••••••••••••••••••••••••••••••••••••
+[1 line resembling encoded key material was masked with "•" before sending.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+<bash-input>docker compose up -d cognee-mcp && sleep 20 && curl -s http://localhost:8000/health</bash-input><bash-stdout>[+] up 4/4
+ ✔ Volume cbrain_cognee_system   Created                                    0.0s
+ ✔ Volume cbrain_cognee_data     Created                                    0.0s
+ ✔ Network cbrain_default        Created                                    0.0s
+ ✔ Container cbrain-cognee-mcp-1 Started                                    0.2s
+{"status":"ok"}%</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+<bash-input>open -e .env.local cognee.env</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+can u change the key to gemini key configure it and i will paste it
