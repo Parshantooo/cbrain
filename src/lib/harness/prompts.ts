@@ -22,7 +22,7 @@ export function systemPrompt(
     '   Give the fiscal period and the source (FMP or Desk memory) for each figure.',
     '3. Answer the question that was asked.',
     '   - Start with one or two plain sentences that answer it directly, before any heading.',
-    '   - Then write three parts with these headings:',
+    '   - Then write three parts, each starting with a Markdown level-3 heading ("### Desk memory", "### Fresh data", "### Synthesis"):',
     '     "Desk memory" — only the views that bear on the question. Name the analyst and the date for each view.',
     '     "Fresh data" — only the figures that answer the question.',
     '     "Synthesis" — your conclusion for this question in 3 sentences or fewer.',

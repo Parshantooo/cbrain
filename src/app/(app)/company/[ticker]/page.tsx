@@ -12,7 +12,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ ticker
   if (ticker !== decoded) redirect(`/company/${ticker}`);
   const name = companyName(ticker);
   return (
-    <div className="flex h-[calc(100vh-57px)] flex-col">
+    <div className="flex h-[calc(100vh-61px)] flex-col">
       <CompanyWorkspace ticker={ticker} companyName={name} firmName={user.firm.name} />
     </div>
   );

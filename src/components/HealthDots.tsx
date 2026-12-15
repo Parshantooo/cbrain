@@ -15,7 +15,7 @@ function Pill({ label, sub, ok, title }: { label: string; sub: string; ok: boole
         <span className={`relative inline-flex h-2 w-2 rounded-full ${dot}`} />
       </span>
       <span className="font-medium text-slate-700">{label}</span>
-      <span className="hidden text-slate-400 lg:inline">{sub}</span>
+      <span className="hidden text-slate-400 2xl:inline">{sub}</span>
     </span>
   );
 }

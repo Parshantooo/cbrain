@@ -1,19 +1,33 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useChat } from '@ai-sdk/react';
+import { DefaultChatTransport } from 'ai';
 import Chat from './Chat';
-import DeskDashboard from './DeskDashboard';
+import CompanyBrain from './CompanyBrain';
 import FlagDialog from './FlagDialog';
+import { chatRequestBody } from '@/lib/chat-request';
 
 export default function CompanyWorkspace({ ticker, companyName, firmName }: { ticker: string; companyName: string; firmName: string }) {
   const [excerpt, setExcerpt] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const transport = useMemo(
+    () => new DefaultChatTransport({
+      api: '/api/chat',
+      prepareSendMessagesRequest: ({ messages }) => ({ body: chatRequestBody(messages, ticker) }),
+    }),
+    [ticker],
+  );
+  const { messages, sendMessage, status, setMessages, error, stop } = useChat({ transport });
+  const latest = [...messages].reverse().find((m) => m.role === 'assistant');
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-      <div className="flex min-h-0 w-full flex-col border-r border-slate-200 bg-white lg:w-[440px] lg:shrink-0 xl:w-[480px]">
-        <Chat ticker={ticker} companyName={companyName} firmName={firmName} onFlag={setExcerpt} />
-      </div>
-      <DeskDashboard ticker={ticker} companyName={companyName} firmName={firmName} refreshKey={refreshKey} />
+    <div className="flex min-h-0 flex-1 flex-col gap-5 p-5 lg:flex-row">
+      <Chat ticker={ticker} companyName={companyName} firmName={firmName} messages={messages} status={status} error={error}
+        onSend={(text) => { void sendMessage({ text }); }}
+        onNewSession={() => { stop(); setMessages([]); }}
+        onFlag={setExcerpt} />
+      <CompanyBrain ticker={ticker} firmName={firmName} latest={latest} refreshKey={refreshKey} />
       {excerpt !== null && (
         <FlagDialog ticker={ticker} companyName={companyName} firmName={firmName} excerpt={excerpt}
           onClose={() => setExcerpt(null)}

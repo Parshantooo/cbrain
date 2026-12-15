@@ -25,7 +25,7 @@ const when = (iso: string) =>
     ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
     : new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 
-export default function FlagLog({ ticker, firmName, refreshKey, variant = 'aside' }: { ticker: string; firmName: string; refreshKey: number; variant?: 'aside' | 'panel' }) {
+export default function FlagLog({ ticker, firmName, refreshKey, variant = 'aside' }: { ticker: string; firmName: string; refreshKey: number; variant?: 'aside' | 'panel' | 'card' }) {
   const [flags, setFlags] = useState<Flag[]>([]);
   const load = useCallback(
     () =>
@@ -49,7 +49,7 @@ export default function FlagLog({ ticker, firmName, refreshKey, variant = 'aside
   }, [indexing, load]);
 
   return (
-    <aside className={variant === 'panel' ? 'flex w-full flex-col rounded-xl border border-slate-200 bg-white shadow-sm' : 'flex w-full flex-col border-t border-slate-200 bg-white lg:w-96 lg:border-l lg:border-t-0'}>
+    <aside className={variant === 'card' ? 'flex w-full flex-col rounded-2xl border border-slate-200 bg-white shadow-sm' : variant === 'panel' ? 'flex w-full flex-col rounded-xl border border-slate-200 bg-white shadow-sm' : 'flex w-full flex-col border-t border-slate-200 bg-white lg:w-96 lg:border-l lg:border-t-0'}>
       <div className="border-b border-slate-200 px-5 py-2.5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Desk memory log · {ticker}</h2>
         <p className="text-[11px] text-slate-400">Notes and flags stored in {firmName} memory. New flags appear here live.</p>
