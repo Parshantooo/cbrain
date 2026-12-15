@@ -1,0 +1,26 @@
+# Keep every default gitleaks rule. Allow only two known false positives.
+[extend]
+useDefault = true
+
+# Entire checkpoint transcripts record the Claude Code request metadata, which lists
+# API beta flag names (for example "name-2025-05-14") after "oauth-2025-04-20".
+# The generic-api-key rule reads the flag name as a key. Only that exact shape is allowed.
+[[allowlists]]
+description = "Claude Code API beta flag names in Entire transcripts"
+regexTarget = "match"
+regexes = ['''oauth-2025-04-20","[a-z]+(-[a-z]+)*-20[0-9]{2}-[0-9]{2}-[0-9]{2}"''']
+
+# Transcripts also carry a per-turn "turnAttributionKey", which is a UUID, not a credential.
+[[allowlists]]
+description = "Claude Code per-turn attribution UUIDs in Entire transcripts"
+regexTarget = "match"
+regexes = ['''turnAttributionKey":"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"''']
+
+# PRD section 13.3 step 7 shows the shell command that passes the FMP key to Claude Code.
+# It is instruction text, not a value.
+[[allowlists]]
+description = "PRD shell instruction for CBRAIN_FMP_KEY"
+condition = "AND"
+paths = ['''^docs/PRD\.md$''']
+regexTarget = "line"
+regexes = ['''CBRAIN_FMP_KEY="\$\(grep '\^FMP_API_KEY=' \.env\.local''']
