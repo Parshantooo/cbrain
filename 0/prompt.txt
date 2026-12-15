@@ -1,0 +1,39 @@
+<bash-input>cp cognee.env.example cognee.env && cp .env.example .env.local && chmod 600 cognee.env .env.local</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+<bash-input>cp cognee.env.example cognee.env && cp .env.example .env.local && chmod 600 cognee.env .env.local</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+<bash-input>sed -i '' "s|^SESSION_SECRET=REDACTED rand -base64 32)|" .env.local</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+<bash-input>cp cognee.env.example cognee.env && cp .env.example .env.local && chmod 600 cognee.env .env.local</bash-input><bash-stdout>[No output was captured. The command ran in the terminal pane (tab 0); if it should have printed something, use read_terminal with tab_id "0" to check.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+bro i am confused what to dl simplify
+
+---
+
+<bash-input>bash scripts/setup-secrets.sh</bash-input><bash-stdout>Paste your Gemini API key, then press Enter:
+[The user typed into the terminal pane (tab 0) while this command was running, so output after that point is not included; it may still be running there, or they may have stopped it. Use read_terminal with tab_id "0" to check on it.]</bash-stdout><bash-stderr></bash-stderr>
+
+---
+
+where to get fmp key
+
+---
+
+<bash-input>cd ~/cbrain && CBRAIN_FMP_KEY="$(grep '^FMP_API_KEY=' .env.local | cut -d= -f2-)" claude</bash-input><bash-stdout>────────────────────────────────────────────────────
+  2 new MCP servers found in this project
+  Select any you wish to enable.
+
+  MCP servers may execute code or access system
+  resources. All tool calls require approval.
+  Learn more in the MCP documentation.
+
+  ❯ [✔] 
+[The user typed into the terminal pane (tab 1) while this command was running, so output after that point is not included; it may still be running there, or they may have stopped it. Use read_terminal with tab_id "1" to check on it.]</bash-stdout><bash-stderr></bash-stderr>
