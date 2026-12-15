@@ -30,3 +30,19 @@ Cognee supports `LLM_PROVIDER=gemini`. LiteLLM knows `gemini-3.5-flash-lite`, `g
 
 ### Checkpoint ID
 01M9XT7DQE3PAKZE8SY2C77C0W (commit a90a2b1)
+
+## Environment (2026-12-15)
+
+### Decision
+Pin the Cognee MCP image we tested against.
+
+### What we tried
+`docker images --digests cognee/cognee-mcp`.
+
+### What we learned
+`cognee/cognee-mcp:main` digest `sha256:4ea269657ec0f4a472c491af8557770d9f0c4df023ecb52bfa8aa1351bcb4f7f` (built 2026-12-14). The container is healthy on `127.0.0.1:8000`. `claude mcp list` shows `cognee` and `fmp` connected. The FMP `company` tool returns the AAPL profile ("Apple Inc.") with no error.
+
+### What we changed
+Nothing in code. Use this digest if `main` moves during the hackathon.
+
+### Checkpoint ID
