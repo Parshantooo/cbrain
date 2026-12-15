@@ -7,6 +7,7 @@ import MemoryCard from './MemoryCard';
 import ToolChip from './ToolChip';
 import Markdown from './Markdown';
 import type { RecallResult } from '@/lib/harness/types';
+import { chatRequestBody } from '@/lib/chat-request';
 
 type AnyPart = { type: string; text?: string; state?: string; input?: unknown; output?: unknown; toolName?: string; toolCallId?: string; errorText?: string };
 
@@ -15,7 +16,13 @@ function messageText(m: UIMessage): string {
 }
 
 export default function Chat({ ticker, companyName, onFlag }: { ticker: string; companyName: string; onFlag?: (excerpt: string) => void }) {
-  const transport = useMemo(() => new DefaultChatTransport({ api: '/api/chat', body: { ticker } }), [ticker]);
+  const transport = useMemo(
+    () => new DefaultChatTransport({
+      api: '/api/chat',
+      prepareSendMessagesRequest: ({ messages }) => ({ body: chatRequestBody(messages, ticker) }),
+    }),
+    [ticker],
+  );
   const { messages, sendMessage, status, setMessages, error, stop } = useChat({ transport });
   const [input, setInput] = useState('');
   const busy = status === 'submitted' || status === 'streaming';
