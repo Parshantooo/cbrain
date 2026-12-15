@@ -1,7 +1,12 @@
 import bcrypt from 'bcryptjs';
 import type { DB } from './db';
 
-export const DEMO_PASSWORD = 'cbrain-demo';   // sample data only
+// The demo password comes from the environment (DEMO_PASSWORD), not from code (Snyk Code finding).
+function demoPassword(explicit?: string): string {
+  const pw = explicit ?? process.env.DEMO_PASSWORD;
+  if (!pw || pw.length < 8) throw new Error('Set DEMO_PASSWORD (8 or more characters) before seeding.');
+  return pw;
+}
 
 export const DEMO_FIRMS = [
   { slug: 'jane_street', name: 'Jane Street' },
@@ -15,8 +20,9 @@ export const DEMO_USERS = [
   { username: 'dave', displayName: 'Dave Okafor', firm: 'rbc_capital_markets' },
 ] as const;
 
-export async function seedDemoData(db: DB, opts: { rounds?: number } = {}): Promise<void> {
+export async function seedDemoData(db: DB, opts: { rounds?: number; password?: string } = {}): Promise<void> {
   const rounds = opts.rounds ?? 12;
+  const password = demoPassword(opts.password);
   const insFirm = db.prepare('INSERT OR IGNORE INTO firms (slug, name, cognee_dataset) VALUES (?, ?, ?)');
   for (const f of DEMO_FIRMS) insFirm.run(f.slug, f.name, `firm_${f.slug}`);
 
@@ -28,7 +34,7 @@ export async function seedDemoData(db: DB, opts: { rounds?: number } = {}): Prom
   for (const u of DEMO_USERS) {
     const username = u.username.toLowerCase();
     if (exists.get(u.firm, username)) continue;
-    const hash = await bcrypt.hash(DEMO_PASSWORD, rounds);
+    const hash = await bcrypt.hash(password, rounds);
     insUser.run(username, u.displayName, hash, u.firm);
   }
 }

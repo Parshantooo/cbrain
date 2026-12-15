@@ -24,6 +24,14 @@
 - Production (`next build && next start`): the 4 security headers are present and there is no `x-powered-by`. `/api/health` returns 401 without a session. Foreign-origin POSTs to `/api/flags` and `/api/chat` return 403. Cognee listens on `127.0.0.1:8000` only.
 - `npx vitest run`: 75 passed. `npm run verify`: AT-2, AT-4 and AT-6 pass.
 
+## Snyk (2026-12-15)
+- Snyk Code (SAST), first scan: 3 findings.
+  - Fixed: hardcoded secret, the demo password in `src/lib/seed.ts`. It now comes from `DEMO_PASSWORD`.
+  - Fixed: code injection into `setInterval` in `HealthDots.tsx`. False positive, because the call passed a function reference, not a string. Restructured so no tainted value is returned.
+  - Accepted: hardcoded password in `tests/api/login.test.ts` (note level, sample test fixture).
+- Snyk Code rescan: 1 finding, the accepted test fixture.
+- Snyk Open Source (package.json, production): 1 medium. `picomatch@4.0.7` (CVE-2026-138148, incorrect regex) comes through `vitest → vite → tinyglobby`. There is no fixed release (4.0.7 is the latest). It is a dev and test dependency only and is not in the app bundle. Open.
+
 ## Open findings
 - CSP keeps `'unsafe-inline'` in `script-src` (Next.js inline runtime scripts). A nonce-based CSP would remove it.
 - The login rate limiter is in memory (one process) and trusts `x-forwarded-for`. Behind a proxy, take the IP from the proxy instead.

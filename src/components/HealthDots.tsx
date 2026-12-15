@@ -18,13 +18,14 @@ export default function HealthDots() {
   const [r, setR] = useState<Report | null>(null);
   useEffect(() => {
     let alive = true;
-    const load = () =>
+    function load(): void {
       fetch('/api/health', { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((j: Report | null) => { if (alive) setR(j); })
+        .then((res) => (res.ok ? (res.json() as Promise<Report>) : null))
+        .then((j) => { if (alive) setR(j); })
         .catch(() => { if (alive) setR(null); });
+    }
     load();
-    const t = setInterval(load, 30_000);   // PRD 11.2: poll every 30 seconds
+    const t = setInterval(() => { load(); }, 30_000);   // PRD 11.2: poll every 30 seconds
     return () => { alive = false; clearInterval(t); };
   }, []);
   const memOk = r ? r.cognee.ok && r.cogneeTools.ok : null;
