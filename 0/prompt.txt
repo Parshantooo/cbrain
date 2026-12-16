@@ -1,0 +1,9 @@
+bro just deploy on
+
+---
+
+Vercel so everyone can access it
+
+---
+
+bro just deploy on vercel so everyone can access it
