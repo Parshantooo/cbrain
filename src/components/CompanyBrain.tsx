@@ -67,7 +67,7 @@ export default function CompanyBrain({ ticker, firmName, latest, refreshKey }: {
   const total = r ? r.strongBuy + r.buy + r.hold + r.sell + r.strongSell : 0;
 
   return (
-    <aside className="flex min-h-0 w-full flex-col gap-4 overflow-y-auto lg:w-[460px] lg:shrink-0 xl:w-[520px]">
+    <aside className="flex w-full flex-col gap-4 lg:min-h-0 lg:w-[460px] lg:shrink-0 lg:overflow-y-auto xl:w-[520px]">
       <div className="flex items-center gap-2 px-1 pt-1">
         <span className="text-indigo-600">⌬</span>
         <h2 className="text-lg font-semibold text-slate-900">Company Brain</h2>

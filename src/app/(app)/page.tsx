@@ -33,6 +33,7 @@ export default async function HomePage() {
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Welcome back, {first}.</h1>
           <p className="max-w-2xl text-slate-600">Open a company. Every answer starts from your desk&apos;s notes and flags, then adds live FMP data.</p>
+          <Link href="/company/AAPL" className="mt-2 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-500">✦ Ask the Research Agent about AAPL →</Link>
         </div>
         <form action={openCompany} className="flex w-full max-w-sm items-center gap-2">
           <input name="ticker" placeholder="Ticker, e.g. AAPL" maxLength={10} required aria-label="Ticker"

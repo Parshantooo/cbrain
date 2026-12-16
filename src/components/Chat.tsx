@@ -52,7 +52,7 @@ export default function Chat({ ticker, companyName, firmName, messages, status, 
   }
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <section className="flex h-[78vh] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:h-auto lg:min-h-0 lg:flex-1">
       <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 px-5 py-3">
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white shadow-sm"><Spark /></span>
         <div className="leading-tight">
