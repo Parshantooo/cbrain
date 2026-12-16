@@ -2,6 +2,8 @@
 
 **Agentic AI Hackathon 2.0, Track 5.** cBrain is a private research memory for capital-markets analysts. An analyst opens a company (for example AAPL) and asks a question. Every answer starts from **what their own desk already thinks**: notes and flags stored in Cognee memory. Then it adds **fresh financial data** from FMP. Each firm sees only its own memory.
 
+**Live demo:** https://cbrain-five.vercel.app · sign in as `alice` / `cbrain-demo` (Jane Street) · **Track 5: Company Brain** · **Decision checkpoint:** `01M9XX2JDVVD7QF0FDP180WYDD`
+
 > All data is sample data. "Jane Street" and "RBC Capital Markets" are demo firm names; their notes are made up.
 
 ## What the demo shows
