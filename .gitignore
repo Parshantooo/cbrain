@@ -55,3 +55,7 @@ next-env.d.ts
 
 # keep the placeholder example tracked
 !.env.example
+
+# Vercel deploy: Cognee proxy token (secret)
+.cognee-proxy-token
+.vercel

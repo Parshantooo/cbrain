@@ -2,6 +2,7 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 import { env } from './env';
+import { seedDemoDataSync } from './seed';
 import type { Analyst, Aspect, Stance } from './harness/types';
 
 export type DB = Database.Database;
@@ -36,7 +37,12 @@ export function openDb(file: string): DB {
 
 const g = globalThis as unknown as { __cbrainDb?: DB };
 export function getDb(): DB {
-  g.__cbrainDb ??= openDb(env().DATABASE_PATH);
+  if (!g.__cbrainDb) {
+    const db = openDb(env().DATABASE_PATH);
+    // Vercel: /tmp starts empty on each cold start, so seed the demo users from DEMO_PASSWORD.
+    if (env().VERCEL && process.env.DEMO_PASSWORD) seedDemoDataSync(db, process.env.DEMO_PASSWORD);
+    g.__cbrainDb = db;
+  }
   return g.__cbrainDb;
 }
 

@@ -4,6 +4,7 @@ import { securityHeaders } from './src/lib/security-headers';
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ['better-sqlite3'],
+  outputFileTracingIncludes: { '/**': ['./db/schema.sql'] },
   turbopack: {
     rules: {
       '*.css': {

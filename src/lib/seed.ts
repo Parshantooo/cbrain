@@ -38,3 +38,15 @@ export async function seedDemoData(db: DB, opts: { rounds?: number; password?: s
     insUser.run(username, u.displayName, hash, u.firm);
   }
 }
+
+// Synchronous variant for serverless cold starts (Vercel): the database in /tmp starts empty.
+export function seedDemoDataSync(db: DB, password: string, rounds = 10): void {
+  const insFirm = db.prepare('INSERT OR IGNORE INTO firms (slug, name, cognee_dataset) VALUES (?, ?, ?)');
+  for (const f of DEMO_FIRMS) insFirm.run(f.slug, f.name, `firm_${f.slug}`);
+  const exists = db.prepare(`SELECT 1 FROM users u JOIN firms f ON f.id = u.firm_id WHERE f.slug = ? AND u.username = ?`);
+  const insUser = db.prepare(`INSERT OR IGNORE INTO users (firm_id, username, display_name, password_hash) SELECT id, ?, ?, ? FROM firms WHERE slug = ?`);
+  for (const u of DEMO_USERS) {
+    if (exists.get(u.firm, u.username)) continue;
+    insUser.run(u.username, u.displayName, bcrypt.hashSync(password, rounds), u.firm);
+  }
+}

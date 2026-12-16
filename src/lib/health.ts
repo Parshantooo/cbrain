@@ -38,7 +38,8 @@ export function createHealthChecker(d: {
 
 async function checkCognee(): Promise<Check> {
   const url = new URL('/health', env().COGNEE_MCP_URL);
-  const res = await fetch(url, { signal: AbortSignal.timeout(5_000), cache: 'no-store' });
+  const token = env().COGNEE_MCP_TOKEN;
+  const res = await fetch(url, { signal: AbortSignal.timeout(8_000), cache: 'no-store', headers: token ? { 'x-cbrain-token': token } : {} });
   const body = (await res.text()).slice(0, 120);
   return { ok: res.ok && body.includes('ok'), detail: res.ok ? 'ok' : `HTTP ${res.status}` };
 }

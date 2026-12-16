@@ -66,7 +66,9 @@ const g = globalThis as unknown as G;
 
 async function connectDefault(): Promise<Client> {
   const client = new Client({ name: 'cbrain-harness', version: '0.1.0' });
-  await client.connect(new StreamableHTTPClientTransport(new URL(env().COGNEE_MCP_URL)));
+  const token = env().COGNEE_MCP_TOKEN;
+  await client.connect(new StreamableHTTPClientTransport(new URL(env().COGNEE_MCP_URL),
+    token ? { requestInit: { headers: { 'x-cbrain-token': token } } } : undefined));
   g.__cogneeClient = Promise.resolve(client);
   return client;
 }
